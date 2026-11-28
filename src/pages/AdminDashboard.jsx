@@ -1067,9 +1067,7 @@ export default function AdminDashboard() {
                           }}
                         >
                           <Loader2 size={24} className="spinner-icon" />
-                          <span>
-                            កំពុងទាញយកបញ្ជីភ្ញៀវ... (Loading guests...)
-                          </span>
+                          <span>កំពុងទាញយកបញ្ជីភ្ញៀវ...</span>
                         </div>
                       </td>
                     </tr>
@@ -1081,18 +1079,19 @@ export default function AdminDashboard() {
                             <Users size={32} />
                           </div>
                           <h3 className="empty-state-title">
-                            រកមិនឃើញភ្ញៀវក្នុងបញ្ជីទេ
+                            {searchQuery.trim()
+                              ? "រកមិនឃើញលទ្ធផលស្វែងរកទេ"
+                              : statusFilter !== "all"
+                                ? "មិនទាន់មានភ្ញៀវក្នុងប្រភេទទិន្នន័យនេះទេ"
+                                : "មិនទាន់មានបញ្ជីភ្ញៀវនៅឡើយទេ"}
                           </h3>
                           <p className="empty-state-sub-khmer">
-                            សូមបញ្ចូលឈ្មោះភ្ញៀវក្នុងប្រអប់
-                            &ldquo;បន្ថែមភ្ញៀវកិត្តិយសថ្មី&rdquo; ខាងលើ
-                            ដើម្បីបង្កើតតំណភ្ជាប់លិខិតអញ្ជើញ។
+                            {searchQuery.trim()
+                              ? `គ្មានភ្ញៀវណាដែលត្រូវគ្នានឹងពាក្យស្វែងរក "${searchQuery}" ឡើយ។`
+                              : statusFilter !== "all"
+                                ? "មិនទាន់មានភ្ញៀវណាដែលមានស្ថានភាពឆ្លើយតបនេះនៅឡើយទេ។"
+                                : 'សូមបញ្ចូលឈ្មោះភ្ញៀវក្នុងប្រអប់ "បន្ថែមភ្ញៀវកិត្តិយសថ្មី" ខាងលើ ដើម្បីបង្កើតតំណភ្ជាប់លិខិតអញ្ជើញ។'}
                           </p>
-                          <span className="empty-state-sub-en font-serif">
-                            No guests found. Use the &ldquo;ADD GUEST&rdquo;
-                            form above to add a guest and generate their
-                            personalized link.
-                          </span>
                         </div>
                       </td>
                     </tr>
@@ -1358,23 +1357,27 @@ export default function AdminDashboard() {
             {loadingGuests && guests.length === 0 ? (
               <div className="admin-mobile-loading font-khmer">
                 <Loader2 size={24} className="spinner-icon" />
-                <span>កំពុងទាញយកបញ្ជីភ្ញៀវ... (Loading guests...)</span>
+                <span>កំពុងទាញយកបញ្ជីភ្ញៀវ...</span>
               </div>
             ) : filteredGuests.length === 0 ? (
               <div className="admin-mobile-empty-card font-khmer">
                 <div className="empty-state-icon-wrap">
                   <Users size={32} />
                 </div>
-                <h3 className="empty-state-title">រកមិនឃើញភ្ញៀវក្នុងបញ្ជីទេ</h3>
+                <h3 className="empty-state-title">
+                  {searchQuery.trim()
+                    ? "រកមិនឃើញលទ្ធផលស្វែងរកទេ"
+                    : statusFilter !== "all"
+                      ? "មិនទាន់មានភ្ញៀវក្នុងប្រភេទទិន្នន័យនេះទេ"
+                      : "មិនទាន់មានបញ្ជីភ្ញៀវនៅឡើយទេ"}
+                </h3>
                 <p className="empty-state-sub-khmer">
-                  សូមបញ្ចូលឈ្មោះភ្ញៀវក្នុងប្រអប់
-                  &ldquo;បន្ថែមភ្ញៀវកិត្តិយសថ្មី&rdquo; ខាងលើ
-                  ដើម្បីបង្កើតតំណភ្ជាប់លិខិតអញ្ជើញ។
+                  {searchQuery.trim()
+                    ? `គ្មានភ្ញៀវណាដែលត្រូវគ្នានឹងពាក្យស្វែងរក "${searchQuery}" ឡើយ។`
+                    : statusFilter !== "all"
+                      ? "មិនទាន់មានភ្ញៀវណាដែលមានស្ថានភាពឆ្លើយតបនេះនៅឡើយទេ។"
+                      : 'សូមបញ្ចូលឈ្មោះភ្ញៀវក្នុងប្រអប់ "បន្ថែមភ្ញៀវកិត្តិយសថ្មី" ខាងលើ ដើម្បីបង្កើតតំណភ្ជាប់លិខិតអញ្ជើញ។'}
                 </p>
-                <span className="empty-state-sub-en font-serif">
-                  No guests found. Use the &ldquo;ADD GUEST&rdquo; form above to
-                  add a guest and generate their personalized link.
-                </span>
               </div>
             ) : (
               <div className="admin-mobile-card-list">

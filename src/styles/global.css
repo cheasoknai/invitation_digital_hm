@@ -6305,46 +6305,66 @@ button {
 }
 
 /* Empty State & Loading Screen */
-.admin-empty-state-card {
+.admin-empty-state-card,
+.admin-mobile-empty-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3rem 1.5rem;
+  padding: 2.75rem 1.5rem;
   text-align: center;
-  gap: 8px;
+  gap: 12px;
+  background: #ffffff;
+  border: 1.5px dashed rgba(181, 155, 109, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(99, 26, 38, 0.03);
 }
 
 .empty-state-icon-wrap {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(181, 155, 109, 0.1);
-  color: var(--color-gold);
+  background: linear-gradient(135deg, rgba(181, 155, 109, 0.15) 0%, rgba(99, 26, 38, 0.05) 100%);
+  color: var(--color-burgundy);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
-  border: 1.5px dashed rgba(181, 155, 109, 0.4);
+  margin-bottom: 2px;
+  border: 1.5px solid rgba(181, 155, 109, 0.3);
+  box-shadow: 0 3px 10px rgba(99, 26, 38, 0.05);
 }
 
 .empty-state-title {
+  font-family: var(--font-khmer), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1.15rem;
   color: var(--color-burgundy);
   margin: 0;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .empty-state-sub-khmer {
+  font-family: var(--font-khmer), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.88rem;
-  color: #4b5563;
+  color: #6b7280;
   margin: 0;
+  line-height: 1.55;
+  max-width: 380px;
 }
 
-.empty-state-sub-en {
-  font-size: 0.76rem;
-  color: #9ca3af;
-  letter-spacing: 0.5px;
+.admin-mobile-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2.5rem 1rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(181, 155, 109, 0.2);
+  border-radius: 14px;
+  color: var(--color-burgundy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-khmer), sans-serif;
 }
 
 .admin-loading-screen {
@@ -7124,24 +7144,39 @@ button {
   }
 
   .toolbar-controls {
-    flex-wrap: wrap;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     width: 100%;
     gap: 8px;
   }
 
-  .filter-pills {
+  .status-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     overflow-x: auto;
-    padding-bottom: 4px;
-    width: 100%;
+    padding-bottom: 2px;
+    flex: 1;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 
-  .filter-pill-btn {
-    min-height: 38px;
+  .status-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    min-height: 36px;
     padding: 0 12px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .admin-mobile-empty-card {
+    margin: 10px 0 20px;
+    padding: 2.5rem 1.25rem;
   }
 
   /* --- MOBILE GUEST CARDS LIST --- */
