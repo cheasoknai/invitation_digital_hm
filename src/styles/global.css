@@ -5285,7 +5285,8 @@ button {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 215px;
+  min-width: 230px;
+  max-width: 280px;
   background: #ffffff;
   border-radius: 12px;
   border: 1.5px solid rgba(181, 155, 109, 0.35);
@@ -5296,6 +5297,69 @@ button {
   gap: 4px;
   z-index: 1000;
   animation: adminDropdownFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-dropdown-user-section {
+  padding: 8px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-dropdown-user-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.admin-dropdown-user-section .admin-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--color-burgundy);
+  font-weight: 600;
+  background: rgba(181, 155, 109, 0.1);
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(181, 155, 109, 0.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-user-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.admin-user-pill-icon {
+  flex-shrink: 0;
+  color: var(--color-gold);
+}
+
+.admin-dropdown-user-section .realtime-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.admin-dropdown-user-section .realtime-dot.connected {
+  background-color: #16a34a;
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+  animation: realtimePulse 2s infinite;
+}
+
+.admin-dropdown-user-section .realtime-dot.connecting {
+  background-color: #d97706;
+}
+
+.admin-dropdown-user-section .realtime-dot.error {
+  background-color: #dc2626;
 }
 
 @keyframes adminDropdownFadeIn {
@@ -7121,7 +7185,7 @@ button {
   .admin-topbar {
     padding: 0.85rem 1rem;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
@@ -7129,15 +7193,13 @@ button {
   .admin-topbar-left {
     flex: 1;
     min-width: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0;
   }
 
   .admin-topbar-user-wrap {
-    padding-left: 0;
-    border-left: none;
-    gap: 6px;
+    display: none;
   }
 
   .admin-topbar-right {
@@ -7150,7 +7212,8 @@ button {
   .admin-topbar-dropdown {
     right: 0;
     top: calc(100% + 8px);
-    min-width: 200px;
+    min-width: 220px;
+    max-width: calc(100vw - 2rem);
   }
 
   .admin-main {

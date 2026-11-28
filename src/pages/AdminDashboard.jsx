@@ -21,6 +21,7 @@ import {
   MessageSquare,
   Eye,
   MoreVertical,
+  User,
 } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
 import {
@@ -100,7 +101,14 @@ export default function AdminDashboard() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMenuOpen, guestToDelete, deletingId, selectedGuest, editingGuest, isSavingEdit]);
+  }, [
+    isMenuOpen,
+    guestToDelete,
+    deletingId,
+    selectedGuest,
+    editingGuest,
+    isSavingEdit,
+  ]);
 
   // Close topbar options dropdown when clicking outside
   useEffect(() => {
@@ -735,32 +743,6 @@ export default function AdminDashboard() {
               </p>
             </div>
           </div>
-
-          <div className="admin-topbar-user-wrap">
-            <span className="admin-user-pill font-serif">
-              {session.user?.email || "admin@invitation.com"}
-            </span>
-
-            <div
-              className={`admin-realtime-badge ${realtimeStatus}`}
-              title={
-                realtimeStatus === "connected"
-                  ? "Real-time sync active: cross-device updates appear automatically"
-                  : realtimeStatus === "error"
-                    ? "Real-time sync disconnected (click refresh if needed)"
-                    : "Connecting real-time sync..."
-              }
-            >
-              <span className="realtime-dot" aria-hidden="true" />
-              <span className="realtime-text font-serif">
-                {realtimeStatus === "connected"
-                  ? "LIVE SYNC"
-                  : realtimeStatus === "error"
-                    ? "OFFLINE"
-                    : "SYNCING..."}
-              </span>
-            </div>
-          </div>
         </div>
 
         <div className="admin-topbar-right" ref={menuRef}>
@@ -778,6 +760,34 @@ export default function AdminDashboard() {
 
           {isMenuOpen && (
             <div className="admin-topbar-dropdown" role="menu">
+              <div className="admin-dropdown-user-section">
+                <span className="admin-dropdown-user-label font-serif">
+                  SIGNED IN AS
+                </span>
+                <div
+                  className="admin-user-pill font-serif"
+                  title={session.user?.email || "admin@invitation.com"}
+                >
+                  <User size={13} className="admin-user-pill-icon" aria-hidden="true" />
+                  <span className="admin-user-pill-text">
+                    {session.user?.email || "admin@invitation.com"}
+                  </span>
+                  <span
+                    className={`realtime-dot ${realtimeStatus}`}
+                    title={
+                      realtimeStatus === "connected"
+                        ? "Real-time sync active"
+                        : realtimeStatus === "error"
+                          ? "Real-time sync disconnected"
+                          : "Connecting..."
+                    }
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              <div className="admin-dropdown-divider" />
+
               <a
                 href="/"
                 target="_blank"
@@ -1704,7 +1714,9 @@ export default function AdminDashboard() {
                   {/* Status & Timing Box */}
                   <div className="drawer-card-section">
                     <div className="drawer-detail-row">
-                      <span className="detail-meta-label font-khmer">ស្ថានភាពឆ្លើយតប</span>
+                      <span className="detail-meta-label font-khmer">
+                        ស្ថានភាពឆ្លើយតប
+                      </span>
                       <span
                         className={`status-pill status-${selectedGuest.rsvp_status}`}
                       >
@@ -1718,10 +1730,15 @@ export default function AdminDashboard() {
                           <Clock size={13} />
                         )}
                         <span className="font-khmer">
-                          {selectedGuest.rsvp_status === "accepted" && "បានចូលរួម"}
-                          {selectedGuest.rsvp_status === "declined" && "មិនបានចូលរួម"}
-                          {selectedGuest.rsvp_status === "pending" && "រង់ចាំឆ្លើយតប"}
-                          {!["accepted", "declined", "pending"].includes(selectedGuest.rsvp_status) &&
+                          {selectedGuest.rsvp_status === "accepted" &&
+                            "បានចូលរួម"}
+                          {selectedGuest.rsvp_status === "declined" &&
+                            "មិនបានចូលរួម"}
+                          {selectedGuest.rsvp_status === "pending" &&
+                            "រង់ចាំឆ្លើយតប"}
+                          {!["accepted", "declined", "pending"].includes(
+                            selectedGuest.rsvp_status,
+                          ) &&
                             (selectedGuest.rsvp_status || "រង់ចាំ")}
                         </span>
                       </span>
@@ -1729,7 +1746,9 @@ export default function AdminDashboard() {
 
                     {selectedGuest.created_at && (
                       <div className="drawer-detail-row drawer-date-row">
-                        <span className="detail-meta-label font-khmer">កាលបរិច្ឆេទបង្កើត</span>
+                        <span className="detail-meta-label font-khmer">
+                          កាលបរិច្ឆេទបង្កើត
+                        </span>
                         <span className="detail-meta-val font-sans">
                           {new Date(selectedGuest.created_at).toLocaleString(
                             "en-US",
