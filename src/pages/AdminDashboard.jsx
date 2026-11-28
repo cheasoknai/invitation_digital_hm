@@ -22,6 +22,7 @@ import {
   Eye,
   MoreVertical,
   User,
+  ChevronLeft,
 } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
 import {
@@ -60,6 +61,10 @@ export default function AdminDashboard() {
   // Search & filter state
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+
+  // Pagination state: default 10 guests per page
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
 
   // Inline editing state: guest ID string or null
   const [editingGuest, setEditingGuest] = useState(null);
@@ -223,7 +228,7 @@ export default function AdminDashboard() {
       const { data, error } = await supabase
         .from("guests")
         .select("*")
-        .order("created_at", { ascending: false });
+        .order("created_at", { ascending: true });
 
       if (error) {
         console.error("Supabase fetch error:", error);
@@ -260,7 +265,7 @@ export default function AdminDashboard() {
         const { data, error } = await supabase
           .from("guests")
           .select("*")
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: true });
 
         if (!isMounted) return;
 
@@ -328,8 +333,8 @@ export default function AdminDashboard() {
                     g.id === newRecord.id ? { ...g, ...newRecord } : g,
                   );
                 }
-                // Prepend newly inserted guest so it appears immediately at top of list
-                return [newRecord, ...prev];
+                // Append newly inserted guest so it maintains chronological order (oldest first)
+                return [...prev, newRecord];
               });
             } else if (eventType === "UPDATE" && newRecord?.id) {
               setGuests((prev) =>
@@ -367,7 +372,7 @@ export default function AdminDashboard() {
           const { data, error } = await supabase
             .from("guests")
             .select("*")
-            .order("created_at", { ascending: false });
+            .order("created_at", { ascending: true });
           if (!error && data && isMounted) {
             setGuests(data);
           }
@@ -469,8 +474,9 @@ export default function AdminDashboard() {
           if (prev.some((g) => g.id === data.id)) {
             return prev;
           }
-          return [data, ...prev];
+          return [...prev, data];
         });
+        setCurrentPage(Math.ceil((guests.length + 1) / pageSize));
         setNewGuestName("");
         setNewGuestSlug("");
       }
@@ -725,6 +731,21 @@ export default function AdminDashboard() {
     return matchesSearch && matchesStatus;
   });
 
+  // Calculate pagination parameters (default 10 per page)
+  const totalPages = Math.max(1, Math.ceil(filteredGuests.length / pageSize));
+  // Safe clamped current page guarantees user never stays on an out-of-range empty page
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const startIndex = (safePage - 1) * pageSize;
+  const endIndex = Math.min(startIndex + pageSize, filteredGuests.length);
+  const paginatedGuests = filteredGuests.slice(startIndex, endIndex);
+
+  // Check if any selected row is on the currently active page
+  const selectedRowCount =
+    selectedGuest && paginatedGuests.some((g) => g.id === selectedGuest.id)
+      ? 1
+      : 0;
+
   return (
     <div className="admin-dashboard-container">
       {/* Top Navigation Bar */}
@@ -768,7 +789,11 @@ export default function AdminDashboard() {
                   className="admin-user-pill font-serif"
                   title={session.user?.email || "admin@invitation.com"}
                 >
-                  <User size={13} className="admin-user-pill-icon" aria-hidden="true" />
+                  <User
+                    size={13}
+                    className="admin-user-pill-icon"
+                    aria-hidden="true"
+                  />
                   <span className="admin-user-pill-text">
                     {session.user?.email || "admin@invitation.com"}
                   </span>
@@ -1039,7 +1064,10 @@ export default function AdminDashboard() {
                 className="toolbar-search-input font-khmer"
                 placeholder="ស្វែងរកតាមឈ្មោះ ឬ slug..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
               />
             </div>
 
@@ -1049,28 +1077,40 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   className={`filter-pill ${statusFilter === "all" ? "active" : ""}`}
-                  onClick={() => setStatusFilter("all")}
+                  onClick={() => {
+                    setStatusFilter("all");
+                    setCurrentPage(1);
+                  }}
                 >
                   ALL ({totalGuests})
                 </button>
                 <button
                   type="button"
                   className={`filter-pill ${statusFilter === "accepted" ? "active" : ""}`}
-                  onClick={() => setStatusFilter("accepted")}
+                  onClick={() => {
+                    setStatusFilter("accepted");
+                    setCurrentPage(1);
+                  }}
                 >
                   ACCEPTED ({acceptedGuests})
                 </button>
                 <button
                   type="button"
                   className={`filter-pill ${statusFilter === "declined" ? "active" : ""}`}
-                  onClick={() => setStatusFilter("declined")}
+                  onClick={() => {
+                    setStatusFilter("declined");
+                    setCurrentPage(1);
+                  }}
                 >
                   DECLINED ({declinedGuests})
                 </button>
                 <button
                   type="button"
                   className={`filter-pill ${statusFilter === "pending" ? "active" : ""}`}
-                  onClick={() => setStatusFilter("pending")}
+                  onClick={() => {
+                    setStatusFilter("pending");
+                    setCurrentPage(1);
+                  }}
                 >
                   PENDING ({pendingGuests})
                 </button>
@@ -1098,6 +1138,7 @@ export default function AdminDashboard() {
               <table className="admin-guest-table">
                 <thead>
                   <tr>
+                    <th className="font-serif guest-num-col">NO</th>
                     <th className="font-serif">GUEST NAME</th>
                     <th className="font-serif">RSVP STATUS</th>
                     <th className="font-serif">INVITATION LINK</th>
@@ -1109,7 +1150,7 @@ export default function AdminDashboard() {
                   {loadingGuests && guests.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={5}
+                        colSpan={6}
                         className="admin-table-loading font-khmer"
                       >
                         <div
@@ -1128,7 +1169,7 @@ export default function AdminDashboard() {
                     </tr>
                   ) : filteredGuests.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="admin-empty-state-cell">
+                      <td colSpan={6} className="admin-empty-state-cell">
                         <div className="admin-empty-state-card font-khmer">
                           <div className="empty-state-icon-wrap">
                             <Users size={32} />
@@ -1151,7 +1192,8 @@ export default function AdminDashboard() {
                       </td>
                     </tr>
                   ) : (
-                    filteredGuests.map((guest) => {
+                    paginatedGuests.map((guest, index) => {
+                      const rowNumber = startIndex + index + 1;
                       const isEditing = editingGuest === guest.id;
                       const isCopied = copiedId === guest.id;
                       const origin =
@@ -1177,6 +1219,11 @@ export default function AdminDashboard() {
                           }}
                           title="Click to view guest details"
                         >
+                          {/* Row Number Column */}
+                          <td className="guest-num-cell font-serif">
+                            <span className="guest-num-badge">#{rowNumber}</span>
+                          </td>
+
                           {/* Guest Name Column */}
                           <td className="guest-name-cell">
                             {isEditing ? (
@@ -1436,7 +1483,8 @@ export default function AdminDashboard() {
               </div>
             ) : (
               <div className="admin-mobile-card-list">
-                {filteredGuests.map((guest) => {
+                {paginatedGuests.map((guest, index) => {
+                  const rowNumber = startIndex + index + 1;
                   const isCopied = copiedId === guest.id;
                   const origin =
                     typeof window !== "undefined" ? window.location.origin : "";
@@ -1470,6 +1518,9 @@ export default function AdminDashboard() {
                     >
                       <div className="mobile-card-top">
                         <div className="mobile-card-identity">
+                          <span className="mobile-guest-num font-serif">
+                            #{rowNumber}
+                          </span>
                           <div className="guest-avatar-circle font-khmer">
                             {firstLetter}
                           </div>
@@ -1559,6 +1610,76 @@ export default function AdminDashboard() {
                 })}
               </div>
             )}
+          </div>
+
+          {/* Pagination Footer (Desktop + Mobile) */}
+          <div
+            className="admin-pagination-footer"
+            role="navigation"
+            aria-label="Guest list pagination"
+          >
+            <div className="pagination-info-wrap">
+              <span className="pagination-selected-text font-serif">
+                {selectedRowCount} of {paginatedGuests.length} row(s) selected.
+              </span>
+              <span className="pagination-divider-dot" aria-hidden="true">
+                •
+              </span>
+              <span className="pagination-range-text font-serif">
+                Showing{" "}
+                {filteredGuests.length === 0
+                  ? "0"
+                  : `${startIndex + 1}–${endIndex}`}{" "}
+                of {filteredGuests.length} guests
+                {filteredGuests.length > 0 && (
+                  <span className="pagination-page-size-hint">
+                    {" "}
+                    (10 per page)
+                  </span>
+                )}
+              </span>
+            </div>
+
+            <div className="pagination-controls-wrap">
+              <span className="pagination-page-indicator font-serif">
+                Page {filteredGuests.length === 0 ? 0 : safePage} of{" "}
+                {filteredGuests.length === 0 ? 0 : totalPages}
+              </span>
+
+              <div className="pagination-btn-group">
+                <button
+                  type="button"
+                  className="pagination-btn prev-btn font-serif"
+                  onClick={() => setCurrentPage(Math.max(safePage - 1, 1))}
+                  disabled={
+                    safePage <= 1 ||
+                    loadingGuests ||
+                    filteredGuests.length === 0
+                  }
+                  aria-label="Go to previous page"
+                  title="Previous Page"
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="pagination-btn next-btn font-serif"
+                  onClick={() => setCurrentPage(Math.min(safePage + 1, totalPages))}
+                  disabled={
+                    safePage >= totalPages ||
+                    loadingGuests ||
+                    filteredGuests.length === 0
+                  }
+                  aria-label="Go to next page"
+                  title="Next Page"
+                >
+                  <span>Next</span>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       </main>

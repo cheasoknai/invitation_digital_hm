@@ -5967,6 +5967,32 @@ button {
   box-shadow: inset 4px 0 0 var(--color-burgundy);
 }
 
+/* Guest Number Column & Badge */
+.guest-num-col {
+  width: 65px;
+  text-align: center !important;
+}
+
+.guest-num-cell {
+  text-align: center;
+  width: 65px;
+  padding: 1rem 0.5rem !important;
+}
+
+.guest-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  background: rgba(181, 155, 109, 0.12);
+  border: 1px solid rgba(181, 155, 109, 0.3);
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
 /* Guest Name Column */
 .guest-name-wrapper {
   display: flex;
@@ -6667,6 +6693,119 @@ button {
 
 .admin-mobile-view {
   display: none !important;
+}
+
+/* ============================================================
+   ADMIN GUEST LIST PAGINATION FOOTER (Desktop + Mobile)
+   ============================================================ */
+.admin-pagination-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 1.15rem 0.5rem 0.25rem;
+  border-top: 1.5px solid rgba(181, 155, 109, 0.2);
+  margin-top: 0.5rem;
+  background: transparent;
+}
+
+.pagination-info-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pagination-selected-text {
+  font-size: 0.82rem;
+  color: #6b7280;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.pagination-divider-dot {
+  color: rgba(181, 155, 109, 0.45);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+.pagination-range-text {
+  font-size: 0.82rem;
+  color: var(--color-burgundy);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.pagination-page-size-hint {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.pagination-controls-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pagination-page-indicator {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-gold-dark, #8a6324);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.pagination-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(181, 155, 109, 0.4);
+  background: #ffffff;
+  color: var(--color-burgundy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(99, 26, 38, 0.04);
+  user-select: none;
+  text-decoration: none;
+  min-height: 36px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: var(--color-burgundy);
+  color: var(--color-gold);
+  border-color: var(--color-burgundy);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(99, 26, 38, 0.18);
+}
+
+.pagination-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  background: #f9fafb;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  box-shadow: none;
+}
+
+.pagination-btn svg {
+  flex-shrink: 0;
 }
 
 /* ============================================================
@@ -7404,6 +7543,18 @@ button {
     flex: 1;
   }
 
+  .mobile-guest-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-burgundy);
+    background: rgba(181, 155, 109, 0.12);
+    border: 1px solid rgba(181, 155, 109, 0.3);
+    padding: 2px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+
   .mobile-avatar-circle {
     width: 38px;
     height: 38px;
@@ -7507,6 +7658,56 @@ button {
     flex-shrink: 0;
   }
 
+  /* --- ADMIN GUEST LIST PAGINATION FOOTER (MOBILE) --- */
+  .admin-pagination-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 1rem 0 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .pagination-info-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .pagination-divider-dot {
+    display: none;
+  }
+
+  .pagination-selected-text {
+    font-size: 0.8rem;
+  }
+
+  .pagination-range-text {
+    font-size: 0.8rem;
+  }
+
+  .pagination-controls-wrap {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pagination-btn-group {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .pagination-btn {
+    min-height: 44px; /* Touch-friendly mobile standard */
+    padding: 0 1rem;
+    font-size: 0.82rem;
+  }
+
   /* --- MOBILE BOTTOM SHEET / DETAIL VIEW --- */
   .admin-detail-drawer-overlay {
     position: fixed;
@@ -7605,5 +7806,34 @@ button {
     to {
       transform: translateY(0);
     }
+  }
+}
+
+/* ============================================================
+   ADMIN GUEST LIST PAGINATION FOOTER (Extra Small Screens <= 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .pagination-controls-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .pagination-page-indicator {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .pagination-btn-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pagination-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
   }
 }
