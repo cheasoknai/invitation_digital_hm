@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Users,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
   ChevronRight,
   MessageSquare,
   Eye,
+  MoreVertical,
 } from "lucide-react";
 import { supabase } from "../lib/supabase.js";
 import {
@@ -76,11 +77,17 @@ export default function AdminDashboard() {
   // Selected guest for Detail View (Left-side Drawer on Desktop, Bottom Sheet on Mobile)
   const [selectedGuest, setSelectedGuest] = useState(null);
 
-  // Close modals on Escape key press
+  // Topbar options menu state (ellipsis-vertical)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Close modals & menu on Escape key press
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
-        if (guestToDelete && !deletingId) {
+        if (isMenuOpen) {
+          setIsMenuOpen(false);
+        } else if (guestToDelete && !deletingId) {
           setGuestToDelete(null);
         } else if (selectedGuest && !isSavingEdit) {
           if (editingGuest) {
@@ -93,7 +100,23 @@ export default function AdminDashboard() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [guestToDelete, deletingId, selectedGuest, editingGuest, isSavingEdit]);
+  }, [isMenuOpen, guestToDelete, deletingId, selectedGuest, editingGuest, isSavingEdit]);
+
+  // Close topbar options dropdown when clicking outside
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, [isMenuOpen]);
 
   // Lock background body scroll whenever detail drawer or delete modal is active
   useEffect(() => {
@@ -740,27 +763,49 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="admin-topbar-right">
-          <a
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="admin-nav-link font-serif"
-            title="Open wedding invitation website"
-          >
-            <Globe size={15} />
-            <span>VIEW WEDDING SITE</span>
-          </a>
-
+        <div className="admin-topbar-right" ref={menuRef}>
           <button
             type="button"
-            className="admin-logout-btn font-serif"
-            onClick={handleLogout}
-            title="Sign out of Admin Dashboard"
+            className={`admin-menu-trigger-btn ${isMenuOpen ? "active" : ""}`}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-expanded={isMenuOpen}
+            aria-haspopup="menu"
+            aria-label="Admin options menu"
+            title="Options"
           >
-            <LogOut size={15} />
-            <span>LOGOUT</span>
+            <MoreVertical size={20} />
           </button>
+
+          {isMenuOpen && (
+            <div className="admin-topbar-dropdown" role="menu">
+              <a
+                href="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="admin-dropdown-item font-serif"
+                onClick={() => setIsMenuOpen(false)}
+                role="menuitem"
+              >
+                <Globe size={16} />
+                <span>VIEW WEDDING SITE</span>
+              </a>
+
+              <div className="admin-dropdown-divider" />
+
+              <button
+                type="button"
+                className="admin-dropdown-item logout-item font-serif"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  handleLogout();
+                }}
+                role="menuitem"
+              >
+                <LogOut size={16} />
+                <span>LOGOUT</span>
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
