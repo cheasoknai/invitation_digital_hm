@@ -3713,13 +3713,14 @@ button {
   pointer-events: none;
   padding: 0 12px;
   transform: translateZ(0);
+  will-change: transform;
 }
 
 .nav-dock-container {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   background: rgba(246, 243, 237, 0.95);
   border: 1.5px solid var(--color-frame);
   border-radius: var(--border-radius-full);
@@ -3730,8 +3731,8 @@ button {
   -webkit-backdrop-filter: blur(12px);
   padding: 5px 8px;
   max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
+  transform: translateZ(0);
+  user-select: none;
 }
 
 .nav-dock-container::-webkit-scrollbar {
@@ -3750,17 +3751,21 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color var(--transition-fast);
-  color: var(--color-text);
+  color: var(--color-burgundy);
+  opacity: 0.72;
   outline: none;
+  transition: opacity 0.25s ease, color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-pill-btn:hover {
+  opacity: 1;
   color: var(--color-burgundy);
 }
 
 .nav-pill-btn.is-active {
   color: #ffffff;
+  opacity: 1;
 }
 
 .nav-active-indicator {
@@ -3768,8 +3773,9 @@ button {
   inset: 0;
   background: linear-gradient(135deg, #7d2232 0%, var(--color-burgundy) 100%);
   border-radius: var(--border-radius-full);
-  box-shadow: 0 3px 10px rgba(99, 26, 38, 0.35);
+  box-shadow: 0 3px 12px rgba(99, 26, 38, 0.35);
   z-index: 0;
+  pointer-events: none;
 }
 
 .nav-pill-content {
@@ -3782,6 +3788,16 @@ button {
 
 .nav-icon {
   flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+
+.nav-pill-btn.is-active .nav-icon {
+  transform: scale(1.12);
+  color: #ffffff;
+}
+
+.nav-pill-btn:not(.is-active):hover .nav-icon {
+  transform: scale(1.08);
 }
 
 .nav-label {

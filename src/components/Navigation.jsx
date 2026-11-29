@@ -98,16 +98,31 @@ export default function Navigation({ isVisible }) {
 
     const target = document.getElementById(id);
     if (target) {
-      const yOffset = -20;
+      const yOffset = -24;
       const targetY =
         target.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: targetY, behavior: "smooth" });
     }
 
-    // Unlock after smooth scroll completes
+    // Unlock after smooth scroll completes or on user manual wheel/touch
+    const unlockScroll = () => {
+      isManualScrolling.current = false;
+      window.removeEventListener("wheel", unlockScroll);
+      window.removeEventListener("touchmove", unlockScroll);
+    };
+
+    window.addEventListener("wheel", unlockScroll, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("touchmove", unlockScroll, {
+      passive: true,
+      once: true,
+    });
+
     scrollTimeoutRef.current = setTimeout(() => {
       isManualScrolling.current = false;
-    }, 1200);
+    }, 850);
   };
 
   if (!isVisible) return null;
@@ -120,11 +135,12 @@ export default function Navigation({ isVisible }) {
           const isActive = activeSection === item.id;
 
           return (
-            <button
+            <motion.button
               key={item.id}
               type="button"
               className={`nav-pill-btn ${isActive ? "is-active" : ""}`}
               onClick={() => handleNavClick(item.id)}
+              whileTap={{ scale: 0.92 }}
               aria-current={isActive ? "true" : undefined}
               aria-label={`${item.labelKh} - ${item.labelEn}`}
               title={item.labelKh}
@@ -134,7 +150,12 @@ export default function Navigation({ isVisible }) {
                 <motion.span
                   layoutId={shouldReduceMotion ? undefined : "activeNavPill"}
                   className="nav-active-indicator"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 350,
+                    damping: 32,
+                    mass: 0.8,
+                  }}
                 />
               )}
 
@@ -142,7 +163,7 @@ export default function Navigation({ isVisible }) {
                 <Icon size={18} className="nav-icon" aria-hidden="true" />
                 <span className="nav-label font-khmer sr-only">{item.labelKh}</span>
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>
