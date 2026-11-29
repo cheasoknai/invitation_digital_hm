@@ -139,8 +139,8 @@ export default function Navigation({ isVisible }) {
               )}
 
               <span className="nav-pill-content">
-                <Icon size={16} className="nav-icon" aria-hidden="true" />
-                <span className="nav-label font-khmer">{item.labelKh}</span>
+                <Icon size={18} className="nav-icon" aria-hidden="true" />
+                <span className="nav-label font-khmer sr-only">{item.labelKh}</span>
               </span>
             </button>
           );
