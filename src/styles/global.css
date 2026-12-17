@@ -6677,26 +6677,7 @@ button {
   font-size: 0.72rem;
   letter-spacing: 1.5px;
   color: var(--color-gold);
-  margin-bottom: 1.25rem;
-}
-
-.guest-error-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--border-radius-full);
-  background: var(--color-burgundy);
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  transition: all var(--transition-fast);
-}
-
-.guest-error-btn:hover {
-  background: #4a121b;
+  margin-bottom: 0;
 }
 
 /* --- ADMIN RESPONSIVE SWITCHER: DESKTOP VS MOBILE --- */

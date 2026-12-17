@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Loader2, HeartCrack, ArrowLeft } from "lucide-react";
+import { Loader2, HeartCrack } from "lucide-react";
 import { fetchGuestBySlug } from "../lib/guestService.js";
 import App from "../App.jsx";
 
@@ -92,10 +92,6 @@ export default function GuestInvitation({ slug }) {
           <p className="guest-error-en font-serif">
             INVITATION LINK NOT FOUND OR EXPIRED
           </p>
-          <a href="/" className="guest-error-btn font-serif">
-            <ArrowLeft size={16} />
-            <span>VIEW GENERAL INVITATION &bull; មើលលិខិតអញ្ជើញ</span>
-          </a>
         </div>
       </div>
     );
