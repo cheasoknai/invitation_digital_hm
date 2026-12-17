@@ -87,7 +87,7 @@ export default function GuestInvitation({ slug }) {
           <h2 className="guest-error-title font-khmer-moul">រកមិនឃើញលិខិតអញ្ជើញ</h2>
           <p className="guest-error-desc">
             សូមអភ័យទោស តំណភ្ជាប់លិខិតអញ្ជើញនេះមិនត្រឹមត្រូវ ឬត្រូវបានផ្លាស់ប្តូរ។
-            លោកអ្នកនៅតែអាចទស្សនាលិខិតអញ្ជើញទូទៅនៃពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំបាន។
+            មានតែភ្ញៀវកិត្តិយសដែលមានតំណភ្ជាប់អញ្ជើញត្រឹមត្រូវប៉ុណ្ណោះ ទើបអាចចូលទស្សនាលិខិតអញ្ជើញនេះបាន។
           </p>
           <p className="guest-error-en font-serif">
             INVITATION LINK NOT FOUND OR EXPIRED
